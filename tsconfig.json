@@ -1,7 +1,8 @@
 {
   "compilerOptions": {
     "target": "ES2024",
-    "module": "NodeNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
     "strict": true,
     "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true,
@@ -13,12 +14,15 @@
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
     "forceConsistentCasingInFileNames": true,
-    "isolatedModules": true
+    "isolatedModules": true,
+    "jsx": "react-jsx"
   },
   "include": [
     "config/**/*.ts",
     "oxblood.config.ts",
     "app/**/*.ts",
-    "packages/**/*.ts"
+    "packages/**/*.ts",
+    "app/**/*.tsx",
+    "packages/**/*.tsx"
   ]
 }

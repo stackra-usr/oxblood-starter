@@ -1,3 +1,11 @@
+@import "@heroui/styles/base/base.css" layer(base);
+@import "@heroui/styles/components/button.css" layer(components);
+@import "@heroui/styles/components/label.css" layer(components);
+@import "@heroui/styles/components/input.css" layer(components);
+@import "@heroui/styles/themes/default" layer(theme);
+@import "@heroui/styles/utilities";
+@import "@heroui/styles/variants";
+
 /**
  * Oxblood's public color tokens. Tailwind exposes these values as utilities
  * and CSS variables so components and feature styles share one palette.

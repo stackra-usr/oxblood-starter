@@ -13,7 +13,7 @@
   <a href="https://github.com/stackra-usr/oxblood-starter/actions/workflows/test.yml"><img alt="Checks" src="https://github.com/stackra-usr/oxblood-starter/actions/workflows/test.yml/badge.svg?branch=main"></a>
   <a href="https://nodejs.org/"><img alt="Node 24 or newer" src="https://img.shields.io/badge/Node.js-24%2B-417E38?logo=nodedotjs&amp;logoColor=white"></a>
   <a href="tsconfig.json"><img alt="TypeScript strict" src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&amp;logoColor=white"></a>
-  <a href="package.json"><img alt="No external runtime dependencies" src="https://img.shields.io/badge/external_runtime_deps-0-8B1E3F"></a>
+  <a href="package.json"><img alt="React and HeroUI" src="https://img.shields.io/badge/React_19-HeroUI_3-8B1E3F"></a>
 </p>
 
 <p align="center">
@@ -133,10 +133,10 @@ This is **one app with shared business logic**. The browser calls [quoteCart](pa
 | --- | --- |
 | [app](app) | Browser UI, Vite configuration and Playwright tests |
 | [packages/core](packages/core) | Authoring verbs, types and results |
-| [packages/ui](packages/ui) | Tailwind theme tokens shared across features |
+| [packages/ui](packages/ui) | Web controls, shared prop types and Tailwind theme tokens |
 | [packages/commerce](packages/commerce) | Shipping rule, quote query and unit tests |
 
-Start with [the shipping rule](packages/commerce/src/quote/shipping.rule.ts). The playground imports the query through `@oxblood/commerce/quote`. To change the UI, edit [the form](app/index.html) or [its event handlers](app/src/features/quote/quote.ts).
+Start with [the shipping rule](packages/commerce/src/quote/shipping.rule.ts). The playground imports the query through `@oxblood/commerce/quote`. To change the UI, edit [the React form](app/src/features/quote/quote.tsx) or [the page shell](app/index.html).
 
 ### Where to make a change
 
@@ -144,7 +144,7 @@ Start with [the shipping rule](packages/commerce/src/quote/shipping.rule.ts). Th
 | --- | --- | --- |
 | Pricing | [Rule](packages/commerce/src/quote/shipping.rule.ts) and [cases](packages/commerce/src/quote/__tests__/quote.test.ts) | `npm run test:quote` |
 | Validation | [Commerce input checks](packages/commerce/src/quote/index.ts) | `npm test` |
-| UI | [Form](app/index.html) and [styles](app/src/features/quote/quote.css) | `npm run test:e2e` |
+| UI | [Form](app/src/features/quote/quote.tsx) and [styles](app/src/features/quote/quote.css) | `npm run test:e2e` |
 
 Keep generated declarations in `packages/core/src/generated/` untouched. Import public package exports. Explain units, invariants and side effects in JSDoc. Keep JSON manifests valid and document commands here.
 

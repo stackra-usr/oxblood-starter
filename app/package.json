@@ -5,7 +5,9 @@
   "version": "0.0.1",
   "dependencies": {
     "@oxblood/ui": "file:../packages/ui",
-    "@oxblood/commerce": "file:../packages/commerce"
+    "@oxblood/commerce": "file:../packages/commerce",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "description": "Vite browser host for the local Oxblood quote domain.",
   "scripts": {

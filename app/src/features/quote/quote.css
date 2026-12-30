@@ -25,7 +25,7 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-[data-quote] label {
+[data-quote] .ui-field {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -47,7 +47,7 @@
   background: var(--color-brand);
   color: #fff6ee;
 }
-[data-quote] div {
+[data-quote] aside > div {
   font:
     clamp(44px, 6vw, 64px) / 1.6 Georgia,
     serif;

@@ -30,48 +30,7 @@
         Each item costs $18.00. Shipping is free when the discounted subtotal
         reaches the threshold.
       </p>
-      <article data-quote>
-        <form>
-          <section><b>Inputs</b><button type="reset">Reset</button></section>
-          <label
-            >Quantity<input
-              name="quantity"
-              type="number"
-              required
-              min="1"
-              value="2"
-          /></label>
-          <label
-            >Voucher (¢)<input
-              name="voucher"
-              type="number"
-              required
-              min="0"
-              value="100"
-          /></label>
-          <label
-            >Free shipping threshold (¢)<input
-              name="threshold"
-              type="number"
-              required
-              min="0"
-              value="5000"
-          /></label>
-          <label
-            >Shipping fee (¢)<input
-              name="fee"
-              type="number"
-              required
-              min="0"
-              value="600"
-          /></label>
-        </form>
-        <aside>
-          <small>Total · USD</small>
-          <div>$<output aria-label="Total in dollars">—</output></div>
-          <pre aria-live="polite">Loading query…</pre>
-        </aside>
-      </article>
+      <article data-quote aria-label="Cart calculator"></article>
       <footer>
         <code>@oxblood/commerce/quote</code
         ><span>Edit the shipping rule to try a new policy.</span>

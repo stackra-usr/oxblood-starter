@@ -35,3 +35,18 @@ test("the narrow layout recovers from invalid input on reset", async ({
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(360);
 });
+
+test("keyboard users can reset an empty value without losing focus", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const field = page.getByRole("spinbutton", { name: "Quantity" });
+  await field.fill("");
+  await expect(page.getByLabel("Total in dollars")).toHaveText("—");
+  await page.keyboard.press("Shift+Tab");
+  const reset = page.getByRole("button", { name: "Reset" });
+  await expect(reset).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(field).toHaveValue("2");
+  await expect(reset).toBeFocused();
+});

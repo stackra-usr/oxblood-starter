@@ -1,4 +1,6 @@
-import { mountQuote } from "./features/quote/quote.ts";
+import { createElement } from "react";
+import { createRoot } from "react-dom/client";
+import { Quote } from "./features/quote/quote.tsx";
 
 /**
  * Browser entry point
@@ -8,4 +10,4 @@ import { mountQuote } from "./features/quote/quote.ts";
  */
 const quote = document.querySelector<HTMLElement>("[data-quote]");
 if (!quote) throw new Error("Missing [data-quote] in app/index.html");
-mountQuote(quote);
+createRoot(quote).render(createElement(Quote));

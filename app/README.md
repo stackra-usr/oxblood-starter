@@ -24,10 +24,10 @@ class names in templates so Tailwind can discover them at build time.
 
 ## Rules for adding a feature
 
-1. Give the feature a named mount point in HTML. Call its mount function from
+1. Give the feature a named mount point in HTML. Mount its React root from
    [main.ts](src/main.ts). Scope selectors and CSS to that feature. Import the
    stylesheet from the global entry. Keep one-off UI next to its consumer.
-2. Import a public domain contract such as `@oxblood/commerce/quote`. Leave
+2. Import controls from `@oxblood/ui/react` and keep vendor-specific imports in [UI](../packages/ui/). Import a public domain contract such as `@oxblood/commerce/quote`. Leave
    pricing and input validation in [commerce](../packages/commerce/). Domain
    packages never import browser code. Keep Node tooling out of client imports.
 3. Add `src/components/` when two features share a UI element. Add `src/pages/`
