@@ -1,4 +1,4 @@
-import { emit, guard, schedule, checkI32 } from "../index.ts";
+import { emit, guard, schedule, checkI32 } from "@oxblood/core";
 import { quantityLimit, quoteCart } from "./index.ts";
 
 /** Reject fractional quantities and keep the example's multiplication within i32. */

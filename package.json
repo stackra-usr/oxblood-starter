@@ -17,11 +17,13 @@
     "dev": "vite app",
     "build": "tsc --noEmit && vite build app",
     "preview": "vite preview app",
-    "test": "node --test \"packages/core/src/**/__tests__/*.test.ts\"",
+    "test": "node --test \"app/config/__tests__/*.test.ts\" \"packages/*/src/**/__tests__/*.test.ts\"",
     "test:e2e": "playwright test --config app/playwright.config.ts",
     "typecheck": "tsc --noEmit",
-    "check": "node --test \"packages/core/src/**/__tests__/*.test.ts\" && tsc --noEmit && vite build app",
-    "test:quote": "node --test packages/core/src/quote/__tests__/quote.test.ts"
+    "check": "node --test \"app/config/__tests__/*.test.ts\" \"packages/*/src/**/__tests__/*.test.ts\" && tsc --noEmit && vite build app",
+    "test:quote": "node --test packages/commerce/src/quote/__tests__/quote.test.ts",
+    "inspect": "node app/config/inspect.ts",
+    "plan": "node app/config/inspect.ts --plan"
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",

@@ -1,6 +1,7 @@
+import config from "../oxblood.config.ts";
 import { defineConfig } from "vite";
 
-const port = Number(process.env.PORT ?? 4174);
+const port = Number(process.env.PORT ?? config.targets.web.port);
 if (!Number.isInteger(port) || port < 1 || port > 65535) {
   throw new Error("PORT must be an integer between 1 and 65535.");
 }

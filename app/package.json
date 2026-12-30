@@ -4,7 +4,7 @@
   "type": "module",
   "version": "0.0.1",
   "dependencies": {
-    "@oxblood/core": "file:../packages/core"
+    "@oxblood/commerce": "file:../packages/commerce"
   },
   "description": "Vite browser host for the local Oxblood quote domain.",
   "scripts": {

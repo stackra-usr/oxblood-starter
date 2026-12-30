@@ -4,9 +4,8 @@
   "type": "module",
   "version": "0.0.1",
   "exports": {
-    ".": "./src/index.ts",
-    "./quote": "./src/quote/index.ts"
+    ".": "./src/index.ts"
   },
-  "description": "Shared rules, typed results and the quote query.",
+  "description": "Authoring verbs, primitive types and results.",
   "sideEffects": false
 }

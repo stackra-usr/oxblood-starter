@@ -2,7 +2,7 @@
  * Public quote boundary. Hosts supply numbers in cents and receive a typed
  * result. Keep device APIs, network requests and formatting in the host.
  */
-import { checkI32, fail, type CoreError, type I32, type Result } from "../index.ts";
+import { checkI32, fail, type CoreError, type I32, type Result } from "@oxblood/core";
 import { QuoteQuery } from "./quote.query.ts";
 
 export { QuoteQuery };

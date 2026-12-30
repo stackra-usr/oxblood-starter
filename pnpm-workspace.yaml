@@ -4,3 +4,4 @@ packages:
 
 overrides:
   "@oxblood/core": "workspace:*"
+  "@oxblood/commerce": "workspace:*"

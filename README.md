@@ -54,6 +54,36 @@ Run these from the workspace root. Stick to one package manager per checkout.
 | Serve the last build | `pnpm preview` | `npm run preview` |
 | Run type checks, tests and build | `pnpm check` | `npm run check` |
 
+## Configure and plan a release
+
+Start with [oxblood.config.ts](oxblood.config.ts). No account or environment file is required.
+The package name identifies the app. The web target builds a static directory at
+`app/dist/`. Its port defaults to 4174. A local `PORT` override takes precedence.
+Keep pricing and validation in commerce. Keep credentials in your CI or hosting provider.
+
+To plan a release, replace the empty deployments object inside `defineConfig` with
+your public destinations. For example,
+
+```ts
+deployments: {
+  preview: { target: "web", kind: "host", hostname: "preview.example.org" },
+  production: { target: "web", kind: "edge", hostname: "shop.example.org" },
+},
+```
+
+```sh
+npm run --silent inspect
+npm run --silent plan -- preview
+npm run --silent plan -- production
+```
+
+These commands return JSON. Plans are read-only. Missing destinations, duplicate
+hosts and unsupported targets fail with a nonzero exit. A host serves static files
+at an origin. An edge serves the same files through a CDN. Neither runs a Worker.
+After `npm run check`, point your hosting provider at `app/dist/` only. Configure DNS,
+TLS and rollback in the provider. Planning never uploads files or changes infrastructure.
+Desktop, mobile and Worker builds require separate adapters and are rejected here.
+
 ### Browser tests
 
 Playwright builds the site and starts a preview on port 4194. Install its Chromium browser once if you want to run these tests locally. The dev server and unit tests work without the browser download.
@@ -67,7 +97,7 @@ With npm, use `npx playwright install chromium --only-shell` and `npm run test:e
 
 ## Your first change
 
-1. Open [the shipping rule](packages/core/src/quote/shipping.rule.ts). Its `run` method returns zero shipping once the subtotal meets the threshold.
+1. Open [the shipping rule](packages/commerce/src/quote/shipping.rule.ts). Its `run` method returns zero shipping once the subtotal meets the threshold.
 2. Try changing `>=` to `>` and save the file. Vite reloads the playground. Set **quantity** to **3** and **voucher** to **400**. At exactly $50.00 the cart now adds $6.00 shipping.
 3. Run `pnpm test`. The test named **free shipping exactly at the threshold** catches the change.
 4. Restore `>=` and run `pnpm check`. When changing the business policy intentionally, update the expected result and the rule description together.
@@ -76,32 +106,33 @@ With npm, use `npx playwright install chromium --only-shell` and `npm run test:e
 
 | Verb | Example | Responsibility |
 | --- | --- | --- |
-| `define.rule` | [ShippingRule](packages/core/src/quote/shipping.rule.ts) | Choose a shipping fee. |
-| `handle.query` | [QuoteQuery](packages/core/src/quote/quote.query.ts) | Apply a voucher and call the rule. |
-| `guard.check` | [Quantity](packages/core/src/quote/quote.lifecycle.ts) | Reject invalid quantities. |
-| `emit.event` | [Quoted](packages/core/src/quote/quote.lifecycle.ts) | Construct a typed event value. |
-| `schedule.job` | [RefreshQuote](packages/core/src/quote/quote.lifecycle.ts) | Run the guarded query and return the event. |
+| `define.rule` | [ShippingRule](packages/commerce/src/quote/shipping.rule.ts) | Choose a shipping fee. |
+| `handle.query` | [QuoteQuery](packages/commerce/src/quote/quote.query.ts) | Apply a voucher and call the rule. |
+| `guard.check` | [Quantity](packages/commerce/src/quote/quote.lifecycle.ts) | Reject invalid quantities. |
+| `emit.event` | [Quoted](packages/commerce/src/quote/quote.lifecycle.ts) | Construct a typed event value. |
+| `schedule.job` | [RefreshQuote](packages/commerce/src/quote/quote.lifecycle.ts) | Run the guarded query and return the event. |
 
-The [lifecycle tests](packages/core/src/quote/__tests__/lifecycle.test.ts) invoke the job directly. Scheduling and event delivery belong to the host application. Use `checkI32` to validate untrusted numbers. The `i32` helper only brands a number that you have already checked.
+The [lifecycle tests](packages/commerce/src/quote/__tests__/lifecycle.test.ts) invoke the job directly. Scheduling and event delivery belong to the host application. Use `checkI32` to validate untrusted numbers. The `i32` helper only brands a number that you have already checked.
 
 ## Workspace
 
-This is **one app with shared business logic**. The browser calls [quoteCart](packages/core/src/quote/index.ts) in process. It validates inputs, calls the query and returns a typed result. No server runs the shipping rule.
+This is **one app with shared business logic**. The browser calls [quoteCart](packages/commerce/src/quote/index.ts) in process. It validates inputs, calls the query and returns a typed result. No server runs the shipping rule.
 
 
 | Path | Responsibility |
 | --- | --- |
 | [app](app) | Browser UI, Vite configuration and Playwright tests |
-| [packages/core](packages/core) | Authoring API, shipping rule, quote query and unit tests |
+| [packages/core](packages/core) | Authoring verbs, types and results |
+| [packages/commerce](packages/commerce) | Shipping rule, quote query and unit tests |
 
-Start with [the shipping rule](packages/core/src/quote/shipping.rule.ts). The playground imports the query through `@oxblood/core/quote`. To change the UI, edit [the form](app/index.html) or [its event handlers](app/src/main.ts).
+Start with [the shipping rule](packages/commerce/src/quote/shipping.rule.ts). The playground imports the query through `@oxblood/commerce/quote`. To change the UI, edit [the form](app/index.html) or [its event handlers](app/src/main.ts).
 
 ### Where to make a change
 
 | Change | Edit | Verify |
 | --- | --- | --- |
-| Pricing | [Rule](packages/core/src/quote/shipping.rule.ts) and [cases](packages/core/src/quote/__tests__/quote.test.ts) | `npm run test:quote` |
-| Validation | [Core input checks](packages/core/src/quote/index.ts) | `npm test` |
+| Pricing | [Rule](packages/commerce/src/quote/shipping.rule.ts) and [cases](packages/commerce/src/quote/__tests__/quote.test.ts) | `npm run test:quote` |
+| Validation | [Commerce input checks](packages/commerce/src/quote/index.ts) | `npm test` |
 | UI | [Form](app/index.html) and [styles](app/src/style.css) | `npm run test:e2e` |
 
 Keep generated declarations in `packages/core/src/generated/` untouched. Import public package exports. Explain units, invariants and side effects in JSDoc. Keep JSON manifests valid and document commands here.

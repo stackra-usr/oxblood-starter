@@ -6,6 +6,7 @@ settings:
 
 overrides:
   '@oxblood/core': workspace:*
+  '@oxblood/commerce': workspace:*
 
 importers:
 
@@ -26,9 +27,15 @@ importers:
 
   app:
     dependencies:
+      '@oxblood/commerce':
+        specifier: workspace:*
+        version: link:../packages/commerce
+
+  packages/commerce:
+    dependencies:
       '@oxblood/core':
         specifier: workspace:*
-        version: link:../packages/core
+        version: link:../core
 
   packages/core: {}
 

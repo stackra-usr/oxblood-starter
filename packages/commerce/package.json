@@ -1,0 +1,9 @@
+{
+  "name": "@oxblood/commerce",
+  "private": true,
+  "type": "module",
+  "version": "0.0.1",
+  "exports": { "./quote": "./src/quote/index.ts" },
+  "dependencies": { "@oxblood/core": "file:../core" },
+  "sideEffects": false
+}

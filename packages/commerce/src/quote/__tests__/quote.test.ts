@@ -1,7 +1,7 @@
 /** Pricing boundaries shared by every host. Run npm run test:quote after changing a rule. */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { checkI32, i32, ok } from "../../index.ts";
+import { checkI32, i32, ok } from "@oxblood/core";
 import { QuoteQuery, quoteCart } from "../index.ts";
 
 const cases = [

@@ -1,4 +1,4 @@
-import { define, ok, type I32, type Result } from "../index.ts";
+import { define, ok, type I32, type Result } from "@oxblood/core";
 
 /**
  * Free shipping at or above the threshold; otherwise the configured fee.

@@ -1,5 +1,5 @@
 /** Adapt the shared quote contract to a browser form. Money stays in cents until display. */
-import { moneyLimit, quantityLimit, quoteCart } from "@oxblood/core/quote";
+import { moneyLimit, quantityLimit, quoteCart } from "@oxblood/commerce/quote";
 
 const form = document.querySelector("form")!;
 const total = document.querySelector("output")!;
