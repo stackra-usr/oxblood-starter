@@ -1,0 +1,8 @@
+node_modules/
+targets/playground/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store

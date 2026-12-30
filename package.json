@@ -1,0 +1,21 @@
+{
+  "name": "oxblood-starter",
+  "version": "0.1.0",
+  "description": "A TypeScript workspace for editing, running and testing Oxblood rules.",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "dev": "node apps/playground/playground.mjs",
+    "build": "node apps/playground/playground.mjs build",
+    "preview": "node apps/playground/playground.mjs preview",
+    "test": "node --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "typescript": "5.8.3"
+  }
+}

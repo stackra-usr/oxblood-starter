@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "type": "module",
+  "version": "0.0.1",
+  "name": "@oxblood/core",
+  "exports": "./src/index.ts"
+}

@@ -1,0 +1,22 @@
+name: Checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  starter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - name: Exercise the compiled browser query
+        run: |
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import { QuoteQuery } from "./targets/playground/examples/quote.query.js";
+          assert.deepEqual(QuoteQuery.handle(2, 100, 5000, 600), { ok: true, value: 4100 });
+          JS
