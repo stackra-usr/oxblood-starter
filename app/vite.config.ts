@@ -1,6 +1,6 @@
+import tailwindcss from "@tailwindcss/vite";
 import config from "../oxblood.config.ts";
 import { defineConfig } from "vite";
-
 import { env } from "./tooling/environment.ts";
 
 const { port } = config.targets.web;
@@ -11,16 +11,22 @@ const { port } = config.targets.web;
  */
 export default defineConfig({
   /** Insert the public name as text after Vite has processed HTML placeholders. */
-  plugins: [{
-    name: "oxblood-page-title",
-    transformIndexHtml: {
-      order: "post",
-      handler(html) {
-        const title = config.app.name.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-        return html.replace("<!--app-name-->", () => title);
+  plugins: [
+    tailwindcss(),
+    {
+      name: "oxblood-page-title",
+      transformIndexHtml: {
+        order: "post",
+        handler(html) {
+          const title = config.app.name
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;");
+          return html.replace("<!--app-name-->", () => title);
+        },
       },
     },
-  }],
+  ],
   /** Keep asset URLs relative so one artifact works at the root or under a prefix. */
   base: "./",
   appType: "mpa",

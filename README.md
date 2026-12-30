@@ -133,6 +133,7 @@ This is **one app with shared business logic**. The browser calls [quoteCart](pa
 | --- | --- |
 | [app](app) | Browser UI, Vite configuration and Playwright tests |
 | [packages/core](packages/core) | Authoring verbs, types and results |
+| [packages/ui](packages/ui) | Tailwind theme tokens shared across features |
 | [packages/commerce](packages/commerce) | Shipping rule, quote query and unit tests |
 
 Start with [the shipping rule](packages/commerce/src/quote/shipping.rule.ts). The playground imports the query through `@oxblood/commerce/quote`. To change the UI, edit [the form](app/index.html) or [its event handlers](app/src/features/quote/quote.ts).

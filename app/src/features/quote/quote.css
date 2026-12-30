@@ -44,7 +44,7 @@
   background: #faf9f7;
 }
 [data-quote] aside {
-  background: var(--brand);
+  background: var(--color-brand);
   color: #fff6ee;
 }
 [data-quote] div {

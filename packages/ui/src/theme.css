@@ -1,0 +1,10 @@
+/**
+ * Oxblood's public color tokens. Tailwind exposes these values as utilities
+ * and CSS variables so components and feature styles share one palette.
+ */
+@theme static {
+  --color-brand: #62152e;
+  --color-brand-muted: #6a585d;
+  --color-canvas: #f6f4f0;
+  --color-ink: #291e23;
+}

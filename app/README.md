@@ -16,6 +16,12 @@ tools on first use. Vite serves the page on loopback. Set the local port in
 | [tooling/](tooling/) | Node-only config validation, environment loading and inspection |
 | [e2e/](e2e/) | Playwright tests against a production build |
 
+## Styling
+
+The official Tailwind Vite plugin compiles utilities from the app. Edit
+[theme tokens](../packages/ui/src/theme.css) for shared colors. Use complete
+class names in templates so Tailwind can discover them at build time.
+
 ## Rules for adding a feature
 
 1. Give the feature a named mount point in HTML. Call its mount function from
