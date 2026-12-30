@@ -1,7 +1,10 @@
 {
+  "name": "@oxblood/core",
   "private": true,
   "type": "module",
   "version": "0.0.1",
-  "name": "@oxblood/core",
-  "exports": "./src/index.ts"
+  "exports": {
+    ".": "./src/index.ts",
+    "./quote": "./src/quote/quote.query.ts"
+  }
 }

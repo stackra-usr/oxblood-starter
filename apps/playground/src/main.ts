@@ -3,10 +3,10 @@
  * @owner framework
  * @status reference
  *
- * Exercise the same TypeScript query as the generated starter.
+ * Render a quote from the workspace core.
  */
-import { i32 } from "../../../packages/core/src/index.ts";
-import { QuoteQuery } from "../../../examples/quote.query.ts";
+import { i32 } from "@oxblood/core";
+import { QuoteQuery } from "@oxblood/core/quote";
 
 const form = document.querySelector("form")!;
 const total = document.querySelector("output")!;

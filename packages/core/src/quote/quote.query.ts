@@ -1,4 +1,4 @@
-import { handle, ok, type I32, type Result } from "../packages/core/src/index.ts";
+import { handle, ok, type I32, type Result } from "../index.ts";
 import { ShippingRule } from "./shipping.rule.ts";
 
 /**

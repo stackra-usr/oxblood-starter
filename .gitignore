@@ -1,5 +1,10 @@
 node_modules/
-targets/playground/
+dist/
+test-results/
+playwright-report/
+.agents/
+.claude/
+.opencode/
 coverage/
 .env
 .env.*

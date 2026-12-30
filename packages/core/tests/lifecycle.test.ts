@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { RefreshQuote } from "../examples/quote.lifecycle.ts";
+import { RefreshQuote } from "../src/quote/quote.lifecycle.ts";
 
 test("the job produces a quote event for valid quantities", () => {
   assert.deepEqual(RefreshQuote.run(2), { type: "cart.quoted", total: 4100 });

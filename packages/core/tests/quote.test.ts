@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { checkI32, i32, ok } from "../packages/core/src/index.ts";
-import { QuoteQuery } from "../examples/quote.query.ts";
+import { checkI32, i32, ok } from "../src/index.ts";
+import { QuoteQuery } from "../src/quote/quote.query.ts";
 
 const cases = [
   ["default cart", 2, 100, 5000, 600, 4100],

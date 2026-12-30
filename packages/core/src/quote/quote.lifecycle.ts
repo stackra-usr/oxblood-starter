@@ -1,4 +1,4 @@
-import { emit, guard, schedule, checkI32, i32 } from "../packages/core/src/index.ts";
+import { emit, guard, schedule, checkI32, i32 } from "../index.ts";
 import { QuoteQuery } from "./quote.query.ts";
 
 /** Reject fractional quantities and keep the example's multiplication within i32. */

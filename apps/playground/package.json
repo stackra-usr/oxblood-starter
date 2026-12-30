@@ -1,9 +1,9 @@
 {
+  "name": "@oxblood/playground",
   "private": true,
   "type": "module",
   "version": "0.0.1",
-  "name": "@oxblood/playground",
-  "scripts": {
-    "start": "node playground.mjs"
+  "dependencies": {
+    "@oxblood/core": "file:../../packages/core"
   }
 }

@@ -1,9 +1,9 @@
-# Browser playground
+# Playground
 
-From the repository root run `pnpm dev`. The server listens on loopback at port 4174 by default. Refresh after editing a source file.
+Run `pnpm dev` from the repository root. [Vite](vite.config.ts) serves the app on port 4174 and reloads the page when you edit the workspace.
 
-- [index.html](index.html) defines the form and its validation limits.
-- [src/main.ts](src/main.ts) reads the inputs, calls the query and displays the result.
-- [playground.mjs](playground.mjs) serves only listed modules and emits the same files for static hosting. Add new browser imports to its module list.
+- [index.html](index.html) defines the form and input constraints.
+- [src/main.ts](src/main.ts) passes validated inputs to `@oxblood/core/quote` and displays the result.
+- [e2e/quote.spec.ts](e2e/quote.spec.ts) checks the shipping threshold, invalid input and reset on a narrow screen.
 
-Use `pnpm build` then `pnpm preview` to try the built files.
+`pnpm build` produces a static site in `dist/`. Use `pnpm preview` to inspect it.

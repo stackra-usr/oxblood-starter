@@ -1,4 +1,4 @@
-import { define, ok, type I32, type Result } from "../packages/core/src/index.ts";
+import { define, ok, type I32, type Result } from "../index.ts";
 
 /**
  * Free shipping at or above the threshold; otherwise the configured fee.

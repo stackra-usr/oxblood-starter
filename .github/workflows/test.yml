@@ -5,6 +5,7 @@ permissions:
 jobs:
   starter:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -12,11 +13,19 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npm run check
-      - name: Exercise the compiled browser query
-        run: |
-          node --input-type=module <<'JS'
-          import assert from "node:assert/strict";
-          import { QuoteQuery } from "./targets/playground/examples/quote.query.js";
-          assert.deepEqual(QuoteQuery.handle(2, 100, 5000, 600), { ok: true, value: 4100 });
-          JS
+      - run: npm run typecheck
+      - run: npm test
+      - run: npx playwright install --with-deps chromium --only-shell
+      - run: npm run test:e2e
+  pnpm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
