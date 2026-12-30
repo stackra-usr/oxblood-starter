@@ -16,6 +16,8 @@
     "isolatedModules": true
   },
   "include": [
+    "config/**/*.ts",
+    "oxblood.config.ts",
     "app/**/*.ts",
     "packages/**/*.ts"
   ]

@@ -30,3 +30,10 @@ test("unsupported targets, invalid settings and ambiguous placements fail closed
       .map(change => ({ deployments: { preview: { ...dest, ...change } } })),
   ]) assert.throws(() => defineConfig(value as Parameters<typeof defineConfig>[0]));
 });
+
+test("application names are trimmed and must fit one line", () => {
+  assert.equal(defineConfig({ app: { name: "  Shop  " } }).app.name, "Shop");
+  for (const name of ["  ", "line\nbreak", "x".repeat(101)]) {
+    assert.throws(() => defineConfig({ app: { name } }), /app.name/);
+  }
+});

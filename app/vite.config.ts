@@ -1,19 +1,30 @@
 import config from "../oxblood.config.ts";
 import { defineConfig } from "vite";
 
-const port = Number(process.env.PORT ?? config.targets.web.port);
-if (!Number.isInteger(port) || port < 1 || port > 65535) {
-  throw new Error("PORT must be an integer between 1 and 65535.");
-}
+import { env } from "./tooling/environment.ts";
+
+const { port } = config.targets.web;
 
 /**
  * Serve the app locally and emit a self-contained static site for any URL prefix.
  * Vite fingerprints imported assets. Only expose dist/ on a static host.
  */
 export default defineConfig({
+  /** Insert the public name as text after Vite has processed HTML placeholders. */
+  plugins: [{
+    name: "oxblood-page-title",
+    transformIndexHtml: {
+      order: "post",
+      handler(html) {
+        const title = config.app.name.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+        return html.replace("<!--app-name-->", () => title);
+      },
+    },
+  }],
+  /** Keep asset URLs relative so one artifact works at the root or under a prefix. */
   base: "./",
   appType: "mpa",
-  server: { host: "127.0.0.1", port, strictPort: process.env.PORT !== undefined },
+  server: { host: "127.0.0.1", port, strictPort: env("PORT") !== undefined },
   preview: { host: "127.0.0.1", port, strictPort: true },
   build: {
     target: "baseline-widely-available",

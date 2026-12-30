@@ -1,7 +1,11 @@
 type Destination = { target: "web"; kind: "host" | "edge"; hostname: string };
+/** Public placement options for each independently planned environment. */
+export type Deployments = Partial<Record<"preview" | "production", Destination>>;
+
 type Config = {
+  app?: { name?: string };
   targets?: { web?: { port?: number } };
-  deployments?: Partial<Record<"preview" | "production", Destination>>;
+  deployments?: Deployments;
 };
 
 function keys(value: unknown, allowed: string[], path: string) {
@@ -15,8 +19,13 @@ function keys(value: unknown, allowed: string[], path: string) {
 
 /** Validate the same public contract in Vite and the offline deployment planner. */
 export function defineConfig(input: Config = {}) {
-  keys(input, ["targets", "deployments"], "config");
-  const { targets = {}, deployments = {} } = input;
+  keys(input, ["app", "targets", "deployments"], "config");
+  const { app = {}, targets = {}, deployments = {} } = input;
+  keys(app, ["name"], "app");
+  const { name = "Oxblood playground" } = app;
+  if (typeof name !== "string" || !name.trim() || name.length > 100 || /[\x00-\x1f\x7f]/.test(name)) {
+    throw new Error("app.name must be a single line of 1 to 100 characters");
+  }
   keys(targets, ["web"], "targets");
   const { web = {} } = targets;
   keys(web, ["port"], "targets.web");
@@ -41,7 +50,7 @@ export function defineConfig(input: Config = {}) {
     if (seen.has(host)) throw new Error("Use distinct preview and production hostnames");
     seen.add(host);
   }
-  return { targets: { web: { port, output: "app/dist" } }, deployments };
+  return { app: { name: name.trim() }, targets: { web: { port, output: "app/dist" } }, deployments };
 }
 
 /** Resolve a single explicit destination. Never fall back to production. */
@@ -50,6 +59,6 @@ export function plan(config: ReturnType<typeof defineConfig>, environment: strin
     throw new Error("Specify preview or production");
   }
   const destination = config.deployments[environment];
-  if (!destination) throw new Error("Configure deployments." + environment + " in oxblood.config.ts");
+  if (!destination) throw new Error("Configure deployments." + environment + " in config/deployments.ts");
   return { environment, ...destination, artifact: config.targets.web.output, dryRun: true };
 }

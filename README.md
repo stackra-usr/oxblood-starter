@@ -56,19 +56,29 @@ Run these from the workspace root. Stick to one package manager per checkout.
 
 ## Configure and plan a release
 
-Start with [oxblood.config.ts](oxblood.config.ts). No account or environment file is required.
-The package name identifies the app. The web target builds a static directory at
-`app/dist/`. Its port defaults to 4174. A local `PORT` override takes precedence.
-Keep pricing and validation in commerce. Keep credentials in your CI or hosting provider.
+[oxblood.config.ts](oxblood.config.ts) assembles the settings below. Start without
+an account or a local environment file. Each setting has a docblock explaining
+its purpose, defaults and effect on the running app.
 
-To plan a release, replace the empty deployments object inside `defineConfig` with
-your public destinations. For example,
+| Change | Edit | Override |
+| --- | --- | --- |
+| Public browser title | [config/app.ts](config/app.ts) | `APP_NAME` |
+| Local server port | [config/targets.ts](config/targets.ts) | `PORT` |
+| Preview and production placement | [config/deployments.ts](config/deployments.ts) | Explicit environment in the plan command |
+
+For local overrides, copy [.env.example](.env.example) to `.env` at the workspace
+root. Shell values take priority over the file, followed by the TypeScript defaults.
+Restart Vite after changing the file. Rebuild to publish a changed title.
+Keep secrets in your CI or provider. Only use public values for these settings.
+
+To plan a release, uncomment the relevant entry in [config/deployments.ts](config/deployments.ts)
+and replace the example hostname with your own. For example,
 
 ```ts
-deployments: {
+export default {
   preview: { target: "web", kind: "host", hostname: "preview.example.org" },
   production: { target: "web", kind: "edge", hostname: "shop.example.org" },
-},
+} satisfies Deployments;
 ```
 
 ```sh

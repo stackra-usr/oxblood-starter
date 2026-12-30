@@ -10,6 +10,7 @@ const executablePath = process.env.CHROMIUM_PATH;
  */
 export default defineConfig({
   testDir: "./e2e",
+  /** Fail CI on focused tests or unstable retries so a partial run cannot pass. */
   forbidOnly: ci,
   failOnFlakyTests: ci,
   retries: ci ? 1 : 0,
@@ -21,6 +22,7 @@ export default defineConfig({
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
   },
+  /** Build first and use an isolated port so a running dev server cannot mask errors. */
   webServer: {
     cwd: import.meta.dirname,
     command: "vite build && vite preview --port 4194 --strictPort",
