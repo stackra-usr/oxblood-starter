@@ -1,4 +1,4 @@
-import { env } from "../app/tooling/environment.ts";
+import { env } from "../packages/cli/src/environment.ts";
 
 /**
  * Application identity
@@ -15,4 +15,12 @@ export default {
    * Rebuild the site after changing this value.
    */
   name: env("APP_NAME") ?? "Oxblood playground",
+  /**
+   * Document language
+   *
+   * A BCP 47 language tag for the HTML document. Set this to the language
+   * of your page content so screen readers select the right pronunciation.
+   * Changing it does not translate the page.
+   */
+  locale: env("APP_LOCALE") ?? "en",
 };

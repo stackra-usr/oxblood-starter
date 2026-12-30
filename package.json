@@ -9,21 +9,22 @@
   },
   "packageManager": "pnpm@10.34.10",
   "workspaces": [
-    "packages/*",
-    "app"
+    "packages/*"
   ],
   "scripts": {
-    "start": "node app/start.ts",
-    "dev": "vite app",
-    "build": "tsc --noEmit && vite build app",
-    "preview": "vite preview app",
-    "test": "node --test \"app/tooling/__tests__/*.test.ts\" \"packages/*/src/**/__tests__/*.test.ts\"",
-    "test:e2e": "playwright test --config app/playwright.config.ts",
-    "typecheck": "tsc --noEmit",
-    "check": "node --test \"app/tooling/__tests__/*.test.ts\" \"packages/*/src/**/__tests__/*.test.ts\" && tsc --noEmit && vite build app",
-    "test:quote": "node --test packages/commerce/src/quote/__tests__/quote.test.ts",
-    "inspect": "node app/tooling/inspect.ts",
-    "plan": "node app/tooling/inspect.ts --plan"
+    "oxblood": "node packages/cli/src/index.ts",
+    "start": "node packages/cli/src/index.ts start",
+    "dev": "node packages/cli/src/index.ts dev",
+    "build": "node packages/cli/src/index.ts build",
+    "preview": "node packages/cli/src/index.ts preview",
+    "test": "node packages/cli/src/index.ts test",
+    "test:e2e": "node packages/cli/src/index.ts test:e2e",
+    "typecheck": "node packages/cli/src/index.ts typecheck",
+    "check": "node packages/cli/src/index.ts check",
+    "inspect": "node packages/cli/src/index.ts inspect",
+    "plan": "node packages/cli/src/index.ts plan",
+    "doctor": "node packages/cli/src/index.ts doctor",
+    "test:quote": "node --test packages/commerce/src/quote/__tests__/quote.test.ts"
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",
@@ -34,5 +35,11 @@
     "vite": "8.4.6",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0"
+  },
+  "dependencies": {
+    "@oxblood/ui": "file:packages/ui",
+    "@oxblood/commerce": "file:packages/commerce",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   }
 }

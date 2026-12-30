@@ -50,3 +50,18 @@ test("keyboard users can reset an empty value without losing focus", async ({
   await expect(field).toHaveValue("2");
   await expect(reset).toBeFocused();
 });
+
+test("the production shell loads its brand and public files", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Cart quote" })).toBeVisible();
+  await expect(page.locator("header img")).toHaveJSProperty("complete", true);
+  expect(
+    await page
+      .locator("header img")
+      .evaluate((image) => (image as HTMLImageElement).naturalWidth),
+  ).toBeGreaterThan(0);
+  const robots = await page.request.get("/robots.txt");
+  expect(await robots.text()).toContain("User-agent:");
+});

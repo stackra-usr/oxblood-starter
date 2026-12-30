@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Oxblood">
+  <title>Oxblood</title>
+  <defs>
+    <clipPath id="drop">
+      <path d="M32.00 5.00 L47.44 30.74 A18.00 18.00 0 1 1 16.56 30.74 Z"/>
+    </clipPath>
+  </defs>
+  <path fill="#8B1E3F" d="M32.00 5.00 L47.44 30.74 A18.00 18.00 0 1 1 16.56 30.74 Z"/>
+  <ellipse cx="24.6" cy="34.8" rx="4.6" ry="7.4" fill="#F3F1EC" fill-opacity="0.20" transform="rotate(-26 24.6 34.8)" clip-path="url(#drop)"/>
+</svg>

@@ -1,7 +1,7 @@
 import tailwindcss from "@tailwindcss/vite";
-import config from "../oxblood.config.ts";
+import config from "../../../oxblood.config.ts";
 import { defineConfig } from "vite";
-import { env } from "./tooling/environment.ts";
+import { env } from "./environment.ts";
 
 const { port } = config.targets.web;
 
@@ -22,7 +22,9 @@ export default defineConfig({
             .replaceAll("&", "&amp;")
             .replaceAll("<", "&lt;")
             .replaceAll(">", "&gt;");
-          return html.replace("<!--app-name-->", () => title);
+          return html
+            .replace("<!--app-name-->", () => title)
+            .replace('lang="en"', `lang="${config.app.locale}"`);
         },
       },
     },
@@ -34,7 +36,7 @@ export default defineConfig({
   preview: { host: "127.0.0.1", port, strictPort: true },
   build: {
     target: "baseline-widely-available",
-    outDir: "dist",
+    outDir: config.targets.web.output,
     minify: true,
     cssMinify: true,
     sourcemap: false,

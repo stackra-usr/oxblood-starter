@@ -53,6 +53,8 @@ Run these from the workspace root. Stick to one package manager per checkout.
 | Generate a static site | `pnpm build` | `npm run build` |
 | Serve the last build | `pnpm preview` | `npm run preview` |
 | Run type checks, tests and build | `pnpm check` | `npm run check` |
+| Check local tools | `pnpm run doctor` | `npm run doctor` |
+| List CLI commands | `pnpm oxblood --help` | `npm run oxblood -- --help` |
 
 ## Configure and plan a release
 
@@ -62,7 +64,8 @@ its purpose, defaults and effect on the running app.
 
 | Change | Edit | Override |
 | --- | --- | --- |
-| Public browser title | [config/app.ts](config/app.ts) | `APP_NAME` |
+| Browser title and language | [config/app.ts](config/app.ts) | `APP_NAME`, `APP_LOCALE` |
+| Browser test port and timeout | [config/testing.ts](config/testing.ts) | `E2E_PORT` for the port |
 | Local server port | [config/targets.ts](config/targets.ts) | `PORT` |
 | Preview and production placement | [config/deployments.ts](config/deployments.ts) | Explicit environment in the plan command |
 
@@ -90,13 +93,13 @@ npm run --silent plan -- production
 These commands return JSON. Plans are read-only. Missing destinations, duplicate
 hosts and unsupported targets fail with a nonzero exit. A host serves static files
 at an origin. An edge serves the same files through a CDN. Neither runs a Worker.
-After `npm run check`, point your hosting provider at `app/dist/` only. Configure DNS,
+After `npm run check`, point your hosting provider at `dist/` only. Configure DNS,
 TLS and rollback in the provider. Planning never uploads files or changes infrastructure.
 Desktop, mobile and Worker builds require separate adapters and are rejected here.
 
 ### Browser tests
 
-Playwright builds the site and starts a preview on port 4194. Install its Chromium browser once if you want to run these tests locally. The dev server and unit tests work without the browser download.
+Playwright builds the site and starts a preview on port 4194 by default. Install its Chromium browser once if you want to run these tests locally. The dev server and unit tests work without the browser download.
 
 ```sh
 pnpm exec playwright install chromium --only-shell
@@ -131,12 +134,16 @@ This is **one app with shared business logic**. The browser calls [quoteCart](pa
 
 | Path | Responsibility |
 | --- | --- |
-| [app](app) | Browser UI, Vite configuration and Playwright tests |
+| [app](app) | Browser startup, pages, layouts, features and styles |
+| [config](config) | Documented application, target, test and deployment settings |
+| [packages/cli](packages/cli) | Commands, tool defaults and config validation |
+| [tests](tests) | Production browser tests |
+| [public](public) | Stable URLs copied directly to dist, including robots.txt |
 | [packages/core](packages/core) | Authoring verbs, types and results |
 | [packages/ui](packages/ui) | Web controls, shared prop types and Tailwind theme tokens |
 | [packages/commerce](packages/commerce) | Shipping rule, quote query and unit tests |
 
-Start with [the shipping rule](packages/commerce/src/quote/shipping.rule.ts). The playground imports the query through `@oxblood/commerce/quote`. To change the UI, edit [the React form](app/src/features/quote/quote.tsx) or [the page shell](app/index.html).
+Start with [the shipping rule](packages/commerce/src/quote/shipping.rule.ts). The playground imports the query through `@oxblood/commerce/quote`. To change the UI, edit [the React form](app/features/quote/quote.tsx) or [the page shell](index.html).
 
 ### Where to make a change
 
@@ -144,7 +151,7 @@ Start with [the shipping rule](packages/commerce/src/quote/shipping.rule.ts). Th
 | --- | --- | --- |
 | Pricing | [Rule](packages/commerce/src/quote/shipping.rule.ts) and [cases](packages/commerce/src/quote/__tests__/quote.test.ts) | `npm run test:quote` |
 | Validation | [Commerce input checks](packages/commerce/src/quote/index.ts) | `npm test` |
-| UI | [Form](app/src/features/quote/quote.tsx) and [styles](app/src/features/quote/quote.css) | `npm run test:e2e` |
+| UI | [Form](app/features/quote/quote.tsx) and [styles](app/features/quote/quote.css) | `npm run test:e2e` |
 
 Keep generated declarations in `packages/core/src/generated/` untouched. Import public package exports. Explain units, invariants and side effects in JSDoc. Keep JSON manifests valid and document commands here.
 
@@ -156,7 +163,7 @@ A single [TypeScript configuration](tsconfig.json) checks all workspaces. The [C
 
 ## Static build
 
-Run `pnpm build`, stop the development server with **Ctrl+C**, then run `pnpm preview`. For static hosting, publish the contents of `app/dist/`. Git ignores this directory. Vite regenerates it from the source on each build.
+Run `pnpm build`, stop the development server with **Ctrl+C**, then run `pnpm preview`. If upgrading, change your hosting output directory from the former app subdirectory to root `dist/`. For static hosting, publish the contents of `dist/`. Git ignores this directory. Vite regenerates it from the source on each build.
 
 Serve over HTTPS. Revalidate `index.html` on each visit and cache fingerprinted files in `assets/` as immutable. The build uses relative paths for subdirectory hosting and omits public source maps. Keep secrets on a trusted server. Vite preview is for local verification.
 

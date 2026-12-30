@@ -1,7 +1,8 @@
+import config from "../../../oxblood.config.ts";
 import { defineConfig } from "@playwright/test";
 
 const ci = Boolean(process.env.CI);
-const baseURL = "http://127.0.0.1:4194";
+const baseURL = `http://127.0.0.1:${config.testing.port}`;
 const executablePath = process.env.CHROMIUM_PATH;
 
 /**
@@ -9,7 +10,7 @@ const executablePath = process.env.CHROMIUM_PATH;
  * server, which could hide a missing asset or a broken production import.
  */
 export default defineConfig({
-  testDir: "./e2e",
+  testDir: "../../../tests/e2e",
   /** Fail CI on focused tests or unstable retries so a partial run cannot pass. */
   forbidOnly: ci,
   failOnFlakyTests: ci,
@@ -24,10 +25,10 @@ export default defineConfig({
   },
   /** Build first and use an isolated port so a running dev server cannot mask errors. */
   webServer: {
-    cwd: import.meta.dirname,
-    command: "vite build && vite preview --port 4194 --strictPort",
+    cwd: process.cwd(),
+    command: `node packages/cli/src/index.ts build && node packages/cli/src/index.ts preview:test`,
     url: baseURL,
     reuseExistingServer: false,
-    timeout: 120_000,
+    timeout: config.testing.startupTimeoutMs,
   },
 });

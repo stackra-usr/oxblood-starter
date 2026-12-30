@@ -1,4 +1,5 @@
-import { defineConfig } from "./app/tooling/schema.ts";
+import testing from "./config/testing.ts";
+import { defineConfig } from "./packages/cli/src/schema.ts";
 import app from "./config/app.ts";
 import targets from "./config/targets.ts";
 import deployments from "./config/deployments.ts";
@@ -10,4 +11,4 @@ import deployments from "./config/deployments.ts";
  * build and CLI validate this same configuration before using it.
  * Run npm run --silent inspect to see the resolved public values.
  */
-export default defineConfig({ app, targets, deployments });
+export default defineConfig({ app, targets, deployments, testing });

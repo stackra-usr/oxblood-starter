@@ -1,4 +1,4 @@
-import type { Deployments } from "../app/tooling/schema.ts";
+import type { Deployments } from "../packages/cli/src/schema.ts";
 
 /**
  * Deployment destinations
@@ -15,7 +15,6 @@ export default {
    * web artifact directly from an origin. Omit protocols, ports and paths.
    */
   // preview: { target: "web", kind: "host", hostname: "preview.example.org" },
-
   /**
    * Production
    *

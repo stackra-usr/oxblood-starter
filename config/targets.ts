@@ -1,10 +1,10 @@
-import { env } from "../app/tooling/environment.ts";
+import { env } from "../packages/cli/src/environment.ts";
 
 /**
  * Build targets
  * -------------
  * Each target describes an artifact the starter can actually produce.
- * The web build emits portable static files in app/dist. Choose where to
+ * The web build emits portable static files in dist. Choose where to
  * publish those files separately in deployments.ts.
  */
 export default {

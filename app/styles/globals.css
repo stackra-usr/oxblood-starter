@@ -1,5 +1,6 @@
 /* Shared page layout and accessibility defaults. */
-@import "tailwindcss" source("../../");
+@import "tailwindcss" source("../");
+@source "../../index.html";
 @import "@oxblood/ui/theme.css";
 @import "../features/quote/quote.css";
 

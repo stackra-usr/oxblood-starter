@@ -1,43 +1,25 @@
-# Browser app
+# Browser application
 
-Run `npm start` from the workspace root. The [launcher](start.ts) installs locked
-tools on first use. Vite serves the page on loopback. Set the local port in
-[targets.ts](../config/targets.ts) or override it with `PORT`.
+Run `npm start` at the repository root. The [CLI](../packages/cli) installs
+locked tools on first use and starts Vite. [index.html](../index.html) loads
+[main.tsx](main.tsx), which mounts [App](app.tsx) exactly once.
 
-## Where code belongs
-
-| Path | Responsibility |
+| Where | What belongs here |
 | --- | --- |
-| [index.html](index.html) | Semantic page structure, metadata and feature mount points |
-| [src/main.ts](src/main.ts) | Browser startup and mounting features once |
-| [src/features/quote/](src/features/quote/) | Form events, display formatting and scoped styles for one feature |
-| [src/styles/global.css](src/styles/global.css) | Shared colors, typography, layout, focus and style imports |
-| [src/assets/](src/assets/) | Images, fonts and icons that Vite can process and fingerprint |
-| [tooling/](tooling/) | Node-only config validation, environment loading and inspection |
-| [e2e/](e2e/) | Playwright tests against a production build |
+| [assets](assets/) | Icons and images processed by Vite |
+| [components](components/) | Shared application-specific UI |
+| [layouts](layouts/) | Shells around pages |
+| [pages](pages/) | Screen composition, headings and copy |
+| [features](features/) | User interactions and feature styles |
+| [styles](styles/) | Global CSS and Tailwind entry |
 
-## Styling
+## Add a feature
 
-The official Tailwind Vite plugin compiles utilities from the app. Edit
-[theme tokens](../packages/ui/src/theme.css) for shared colors. Use complete
-class names in templates so Tailwind can discover them at build time.
+1. Put business behavior in a domain package. Test its public API without a browser.
+2. Add the interaction under features/. Use the public UI and domain entries.
+3. Compose it on a page. Use the existing layout when the surrounding chrome is shared.
+4. Add a browser test under [tests/e2e](../tests/e2e/). Run `npm run check`
+   and `npm run test:e2e`.
 
-## Rules for adding a feature
-
-1. Give the feature a named mount point in HTML. Mount its React root from
-   [main.ts](src/main.ts). Scope selectors and CSS to that feature. Import the
-   stylesheet from the global entry. Keep one-off UI next to its consumer.
-2. Import controls from `@oxblood/ui/react` and keep vendor-specific imports in [UI](../packages/ui/). Import a public domain contract such as `@oxblood/commerce/quote`. Leave
-   pricing and input validation in [commerce](../packages/commerce/). Domain
-   packages never import browser code. Keep Node tooling out of client imports.
-3. Add `src/components/` when two features share a UI element. Add `src/pages/`
-   and routing when there is a second navigable screen. Add `public/` only for
-   stable URLs that must bypass Vite processing, such as robots.txt. Every
-   file there is public. Never store credentials in assets or browser code.
-4. Document units, side effects and ownership at public boundaries. Verify the
-   user flow with `npm run test:e2e` and the domain logic with `npm run check`.
-
-## Hosting
-
-Publish only `app/dist/` over HTTPS. Revalidate index.html and cache fingerprinted
-assets as immutable. Use `npm run preview` only for local verification.
+Keep Node dependencies and configuration readers outside the browser import
+graph. Document inputs, units and effects at module boundaries.
