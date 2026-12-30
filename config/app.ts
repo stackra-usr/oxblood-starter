@@ -11,7 +11,7 @@ export default {
    * Application name
    *
    * Appears after the page name in the browser tab. Set APP_NAME to brand a
-   * deployment without changing the npm workspace name or package imports.
+   * deployment without changing the workspace name or package imports.
    * Rebuild the site after changing this value.
    */
   name: env("APP_NAME") ?? "Oxblood playground",

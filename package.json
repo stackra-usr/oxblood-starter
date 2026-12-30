@@ -8,9 +8,6 @@
     "node": ">=24"
   },
   "packageManager": "pnpm@10.34.10",
-  "workspaces": [
-    "packages/*"
-  ],
   "scripts": {
     "oxblood": "node packages/cli/src/index.ts",
     "start": "node packages/cli/src/index.ts start",
@@ -37,8 +34,8 @@
     "@types/react-dom": "19.3.0"
   },
   "dependencies": {
-    "@oxblood/ui": "file:packages/ui",
-    "@oxblood/commerce": "file:packages/commerce",
+    "@oxblood/ui": "workspace:*",
+    "@oxblood/commerce": "workspace:*",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   }

@@ -9,6 +9,6 @@ import deployments from "./config/deployments.ts";
  * -------------------------
  * Edit the corresponding file under config/ to change a setting. The web
  * build and CLI validate this same configuration before using it.
- * Run npm run --silent inspect to see the resolved public values.
+ * Run pnpm --silent run inspect to see the resolved public values.
  */
 export default defineConfig({ app, targets, deployments, testing });

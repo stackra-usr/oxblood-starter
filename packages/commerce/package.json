@@ -4,6 +4,6 @@
   "type": "module",
   "version": "0.0.1",
   "exports": { "./quote": "./src/quote/index.ts" },
-  "dependencies": { "@oxblood/core": "file:../core" },
+  "dependencies": { "@oxblood/core": "workspace:*" },
   "sideEffects": false
 }

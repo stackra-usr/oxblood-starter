@@ -126,7 +126,7 @@ async function main() {
       );
       return;
     default:
-      throw new Error("Unknown command. Run npm run oxblood -- --help");
+      throw new Error("Unknown command. Run pnpm run oxblood --help");
   }
 }
 

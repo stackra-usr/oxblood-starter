@@ -1,7 +1,7 @@
 # Configuration guide
 
 [oxblood.config.ts](../oxblood.config.ts) combines these modules. Run
-`npm run --silent inspect` to see the same validated values consumed by the tools.
+`pnpm --silent run inspect` to see the same validated values consumed by the tools.
 
 | Module | Controls | Default |
 | --- | --- | --- |

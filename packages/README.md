@@ -9,5 +9,5 @@
 
 Use public exports between packages. Commerce depends on core and stays
 independent of the UI. Put tests beside their owner in src/**/__tests__.
-Register local dependencies in the consuming manifest and pnpm workspace
-overrides, then update both lockfiles.
+Declare local dependencies with `workspace:*` in the consuming manifest.
+Run `pnpm install` and commit the updated pnpm-lock.yaml.

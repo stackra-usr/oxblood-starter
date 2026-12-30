@@ -22,15 +22,15 @@
 
 ## Quick start
 
-Use **Node.js 24 or newer**. Node includes npm. No account, private registry, environment file or native compiler is needed.
+Use **Node.js 24 or newer**. Install [pnpm 10.34.10](https://pnpm.io/installation) as pinned in package.json. No account, private registry, environment file or native compiler is needed.
 
 ```sh
 git clone https://github.com/stackra-usr/oxblood-starter.git
 cd oxblood-starter
-npm start
+pnpm start
 ```
 
-Already in the project? Run **`npm start`** or **`pnpm start`**. The first launch installs locked dependencies from public npm. Later launches reuse the installed tools. The workspace pins pnpm 10.34.10 for pnpm users.
+Already in the project? Run **`pnpm start`**. The first launch installs locked dependencies from public npm. Later launches reuse the installed tools.
 
 Open the URL printed by Vite, usually [http://127.0.0.1:4174](http://127.0.0.1:4174). Change the quantity from **2** to **3**. The discounted subtotal rises above the free shipping threshold and the total becomes **$53.00**. Select **Reset** to restore the original cart.
 
@@ -40,21 +40,21 @@ The output panel shows dollars and the raw `Result` in cents. For the default ca
 
 ## Commands
 
-Run these from the workspace root. Stick to one package manager per checkout.
+Run these from the workspace root. Commit pnpm-lock.yaml whenever dependencies change.
 
-| Task | pnpm | npm |
-| --- | --- | --- |
-| Install on first use and start | `pnpm start` | `npm start` |
-| Install locked tools | `pnpm install --frozen-lockfile` | `npm ci` |
-| Start the playground | `pnpm dev` | `npm run dev` |
-| Check types | `pnpm typecheck` | `npm run typecheck` |
-| Test pricing only | `pnpm test:quote` | `npm run test:quote` |
-| Run the Node test suite | `pnpm test` | `npm test` |
-| Generate a static site | `pnpm build` | `npm run build` |
-| Serve the last build | `pnpm preview` | `npm run preview` |
-| Run type checks, tests and build | `pnpm check` | `npm run check` |
-| Check local tools | `pnpm run doctor` | `npm run doctor` |
-| List CLI commands | `pnpm oxblood --help` | `npm run oxblood -- --help` |
+| Task | pnpm |
+| --- | --- |
+| Install on first use and start | `pnpm start` |
+| Install locked tools | `pnpm install --frozen-lockfile` |
+| Start the playground | `pnpm dev` |
+| Check types | `pnpm typecheck` |
+| Test pricing only | `pnpm test:quote` |
+| Run the Node test suite | `pnpm test` |
+| Generate a static site | `pnpm build` |
+| Serve the last build | `pnpm preview` |
+| Run type checks, tests and build | `pnpm check` |
+| Check local tools | `pnpm run doctor` |
+| List CLI commands | `pnpm oxblood --help` |
 
 ## Configure and plan a release
 
@@ -85,15 +85,15 @@ export default {
 ```
 
 ```sh
-npm run --silent inspect
-npm run --silent plan -- preview
-npm run --silent plan -- production
+pnpm --silent run inspect
+pnpm --silent run plan preview
+pnpm --silent run plan production
 ```
 
 These commands return JSON. Plans are read-only. Missing destinations, duplicate
 hosts and unsupported targets fail with a nonzero exit. A host serves static files
 at an origin. An edge serves the same files through a CDN. Neither runs a Worker.
-After `npm run check`, point your hosting provider at `dist/` only. Configure DNS,
+After `pnpm check`, point your hosting provider at `dist/` only. Configure DNS,
 TLS and rollback in the provider. Planning never uploads files or changes infrastructure.
 Desktop, mobile and Worker builds require separate adapters and are rejected here.
 
@@ -105,8 +105,6 @@ Playwright builds the site and starts a preview on port 4194 by default. Install
 pnpm exec playwright install chromium --only-shell
 pnpm test:e2e
 ```
-
-With npm, use `npx playwright install chromium --only-shell` and `npm run test:e2e`.
 
 ## Your first change
 
@@ -149,9 +147,9 @@ Start with [the shipping rule](packages/commerce/src/quote/shipping.rule.ts). Th
 
 | Change | Edit | Verify |
 | --- | --- | --- |
-| Pricing | [Rule](packages/commerce/src/quote/shipping.rule.ts) and [cases](packages/commerce/src/quote/__tests__/quote.test.ts) | `npm run test:quote` |
-| Validation | [Commerce input checks](packages/commerce/src/quote/index.ts) | `npm test` |
-| UI | [Form](app/features/quote/quote.tsx) and [styles](app/features/quote/quote.css) | `npm run test:e2e` |
+| Pricing | [Rule](packages/commerce/src/quote/shipping.rule.ts) and [cases](packages/commerce/src/quote/__tests__/quote.test.ts) | `pnpm test:quote` |
+| Validation | [Commerce input checks](packages/commerce/src/quote/index.ts) | `pnpm test` |
+| UI | [Form](app/features/quote/quote.tsx) and [styles](app/features/quote/quote.css) | `pnpm test:e2e` |
 
 Keep generated declarations in `packages/core/src/generated/` untouched. Import public package exports. Explain units, invariants and side effects in JSDoc. Keep JSON manifests valid and document commands here.
 
@@ -171,6 +169,6 @@ Serve over HTTPS. Revalidate `index.html` on each visit and cache fingerprinted 
 
 - **Port in use** — Run `PORT=4200 pnpm dev` on macOS or Linux. In PowerShell set `$env:PORT=4200` before starting the server.
 - **Preview shows an earlier change** — Rebuild with `pnpm build`. Use `pnpm dev` while editing.
-- **Install fails** — Check `node --version` and run the install command from the workspace root. Use the pnpm version pinned in [package.json](package.json) or use `npm ci`.
+- **Install fails** — Check `node --version` and run the install command from the workspace root. Use the pnpm version pinned in [package.json](package.json).
 
 <p align="center"><a href="#oxblood-starter"><img src=".github/assets/logo.svg" width="36" alt="Back to top"></a></p>

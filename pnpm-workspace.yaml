@@ -1,7 +1,2 @@
 packages:
   - "packages/*"
-
-overrides:
-  "@oxblood/core": "workspace:*"
-  "@oxblood/commerce": "workspace:*"
-  "@oxblood/ui": "workspace:*"
