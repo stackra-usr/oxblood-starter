@@ -135,7 +135,7 @@ This is **one app with shared business logic**. The browser calls [quoteCart](pa
 | [packages/core](packages/core) | Authoring verbs, types and results |
 | [packages/commerce](packages/commerce) | Shipping rule, quote query and unit tests |
 
-Start with [the shipping rule](packages/commerce/src/quote/shipping.rule.ts). The playground imports the query through `@oxblood/commerce/quote`. To change the UI, edit [the form](app/index.html) or [its event handlers](app/src/main.ts).
+Start with [the shipping rule](packages/commerce/src/quote/shipping.rule.ts). The playground imports the query through `@oxblood/commerce/quote`. To change the UI, edit [the form](app/index.html) or [its event handlers](app/src/features/quote/quote.ts).
 
 ### Where to make a change
 
@@ -143,7 +143,7 @@ Start with [the shipping rule](packages/commerce/src/quote/shipping.rule.ts). Th
 | --- | --- | --- |
 | Pricing | [Rule](packages/commerce/src/quote/shipping.rule.ts) and [cases](packages/commerce/src/quote/__tests__/quote.test.ts) | `npm run test:quote` |
 | Validation | [Commerce input checks](packages/commerce/src/quote/index.ts) | `npm test` |
-| UI | [Form](app/index.html) and [styles](app/src/style.css) | `npm run test:e2e` |
+| UI | [Form](app/index.html) and [styles](app/src/features/quote/quote.css) | `npm run test:e2e` |
 
 Keep generated declarations in `packages/core/src/generated/` untouched. Import public package exports. Explain units, invariants and side effects in JSDoc. Keep JSON manifests valid and document commands here.
 
@@ -151,7 +151,7 @@ Keep generated declarations in `packages/core/src/generated/` untouched. Import 
 
 This starter builds **web**. A mobile or desktop release still needs a native host, platform tooling and signing. Add a backend when the app requires trusted operations such as confirming prices or storing orders. Keep related operations together until ownership, security, scaling or availability requirements justify splitting them.
 
-A single [TypeScript configuration](tsconfig.json) checks both workspaces. The [CI workflow](.github/workflows/test.yml) runs unit tests, checks types and exercises the production build in Chromium.
+A single [TypeScript configuration](tsconfig.json) checks all workspaces. The [CI workflow](.github/workflows/test.yml) runs unit tests, checks types and exercises the production build in Chromium.
 
 ## Static build
 

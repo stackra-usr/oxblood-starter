@@ -1,9 +1,37 @@
 # Browser app
 
-Run `npm start` from the repository root. On first use [the launcher](start.ts) installs locked development tools. [Vite](vite.config.ts) listens on loopback, starting at port 4174.
+Run `npm start` from the workspace root. The [launcher](start.ts) installs locked
+tools on first use. Vite serves the page on loopback. Set the local port in
+[targets.ts](../config/targets.ts) or override it with `PORT`.
 
-- [index.html](index.html) and [the stylesheet](src/style.css) define the form and responsive layout.
-- [src/main.ts](src/main.ts) reads browser inputs and displays the result returned by `@oxblood/commerce/quote`.
-- [The Playwright suite](e2e/quote.spec.ts) checks the built site, shipping boundary, invalid input and reset at mobile width.
+## Where code belongs
 
-`npm run build` typechecks and emits a static site in `app/dist/`. Use `npm run preview` to inspect it locally.
+| Path | Responsibility |
+| --- | --- |
+| [index.html](index.html) | Semantic page structure, metadata and feature mount points |
+| [src/main.ts](src/main.ts) | Browser startup and mounting features once |
+| [src/features/quote/](src/features/quote/) | Form events, display formatting and scoped styles for one feature |
+| [src/styles/global.css](src/styles/global.css) | Shared colors, typography, layout, focus and style imports |
+| [src/assets/](src/assets/) | Images, fonts and icons that Vite can process and fingerprint |
+| [tooling/](tooling/) | Node-only config validation, environment loading and inspection |
+| [e2e/](e2e/) | Playwright tests against a production build |
+
+## Rules for adding a feature
+
+1. Give the feature a named mount point in HTML. Call its mount function from
+   [main.ts](src/main.ts). Scope selectors and CSS to that feature. Import the
+   stylesheet from the global entry. Keep one-off UI next to its consumer.
+2. Import a public domain contract such as `@oxblood/commerce/quote`. Leave
+   pricing and input validation in [commerce](../packages/commerce/). Domain
+   packages never import browser code. Keep Node tooling out of client imports.
+3. Add `src/components/` when two features share a UI element. Add `src/pages/`
+   and routing when there is a second navigable screen. Add `public/` only for
+   stable URLs that must bypass Vite processing, such as robots.txt. Every
+   file there is public. Never store credentials in assets or browser code.
+4. Document units, side effects and ownership at public boundaries. Verify the
+   user flow with `npm run test:e2e` and the domain logic with `npm run check`.
+
+## Hosting
+
+Publish only `app/dist/` over HTTPS. Revalidate index.html and cache fingerprinted
+assets as immutable. Use `npm run preview` only for local verification.
