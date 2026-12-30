@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Try the Oxblood cart quote and see how vouchers and shipping thresholds affect a total.">
+<meta name="theme-color" content="#62152e">
+<title>Cart quote · Oxblood playground</title>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<noscript>Enable JavaScript to calculate a quote.</noscript>
+<!-- The browser owns presentation. The shared quote module validates inputs and calculates totals. -->
+<main>
+<header><strong><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#8b1e3f" d="M32 5 47.44 30.74 A18 18 0 1 1 16.56 30.74Z"/></svg>OXBLOOD</strong><small>TypeScript playground</small></header>
+<h1>Cart quote</h1>
+<p>Each item costs $18.00. Shipping is free when the discounted subtotal reaches the threshold.</p>
+<article>
+<form>
+<section><b>Inputs</b><button type="reset">Reset</button></section>
+<label>Quantity<input name="quantity" type="number" required min="1" value="2"></label>
+<label>Voucher (¢)<input name="voucher" type="number" required min="0" value="100"></label>
+<label>Free shipping threshold (¢)<input name="threshold" type="number" required min="0" value="5000"></label>
+<label>Shipping fee (¢)<input name="fee" type="number" required min="0" value="600"></label>
+</form>
+<aside><small>Total · USD</small><div>$<output aria-label="Total in dollars">—</output></div><pre aria-live="polite">Loading query…</pre></aside>
+</article>
+<footer><code>@oxblood/core/quote</code><span>Edit the shipping rule to try a new policy.</span></footer>
+</main>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

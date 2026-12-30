@@ -1,3 +1,4 @@
+/** Check the production site across a pricing boundary and a mobile viewport. */
 import { expect, test } from "@playwright/test";
 
 test("the built app applies the rule at the shipping boundary", async ({ page }) => {
@@ -19,6 +20,7 @@ test("the narrow layout recovers from invalid input on reset", async ({ page }) 
   await expect(total).toHaveText("41.00");
   await page.getByLabel("Quantity").fill("-1");
   await expect(total).toHaveText("—");
+  await expect(page.locator("pre")).toContainText("whole quantity");
   await page.getByRole("button", { name: "Reset" }).click();
   await expect(total).toHaveText("41.00");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);

@@ -24,11 +24,11 @@ importers:
         specifier: 8.4.6
         version: 8.4.6(@types/node@24.19.5)
 
-  apps/playground:
+  app:
     dependencies:
       '@oxblood/core':
         specifier: workspace:*
-        version: link:../../packages/core
+        version: link:../packages/core
 
   packages/core: {}
 

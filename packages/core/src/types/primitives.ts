@@ -7,7 +7,7 @@
  * I32 → i32, I64 → i64, U64 → u64, F64 → f64.
  */
 
-import { fail, ok, type CoreError, type Result } from "./result.ts";
+import { fail, ok, type CoreError, type Result } from "../result.ts";
 
 /**
  * Signed 32-bit integer. Lowers to Blood `i32`.
@@ -40,18 +40,6 @@ export type Bool = boolean;
 export type Str = string;
 
 /**
- * Ordered list. Reference TypeScript uses arrays; Blood lowering is planned as `Vec<T>`.
- */
-export type Vec<T> = readonly T[];
-
-/**
- * Optional value. Reference TypeScript uses a tagged union; Blood lowering is planned as `Option<T>`.
- */
-export type Option<T> =
-  | { readonly kind: "some"; readonly value: T }
-  | { readonly kind: "none" };
-
-/**
  * Brands a finite integer as I32 for reference runtime code.
  *
  * @param value - Candidate integer.
@@ -82,23 +70,4 @@ export function checkI32(value: number): Result<I32, CoreError> {
  */
 export function f64(value: number): F64 {
   return value as F64;
-}
-
-/**
- * Builds a present Option.
- *
- * @param value - Contained value.
- * @returns An Option in the some state.
- */
-export function some<T>(value: T): Option<T> {
-  return { kind: "some", value };
-}
-
-/**
- * Builds an empty Option.
- *
- * @returns An Option in the none state.
- */
-export function none<T = never>(): Option<T> {
-  return { kind: "none" };
 }

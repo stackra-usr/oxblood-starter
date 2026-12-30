@@ -1,7 +1,8 @@
+/** Pricing boundaries shared by every host. Run npm run test:quote after changing a rule. */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { checkI32, i32, ok } from "../src/index.ts";
-import { QuoteQuery } from "../src/quote/quote.query.ts";
+import { checkI32, i32, ok } from "../../index.ts";
+import { QuoteQuery, quoteCart } from "../index.ts";
 
 const cases = [
   ["default cart", 2, 100, 5000, 600, 4100],
@@ -22,4 +23,18 @@ for (const [title, quantity, voucher, threshold, fee, expected] of cases) {
 test("integer validation rejects fractional and out-of-range inputs", () => {
   assert.equal(checkI32(1.25).ok, false);
   assert.equal(checkI32(2 ** 31).ok, false);
+});
+
+test("host inputs are checked before the shared calculation", () => {
+  assert.deepEqual(quoteCart(2, 100, 5000, 600), ok(4100));
+  for (const quantity of [NaN, 0, 1.5, 10001]) {
+    const result = quoteCart(quantity, 100, 5000, 600);
+    assert.equal(result.ok, false);
+    if (!result.ok) assert.equal(result.error.kind, "InvalidQuantity");
+  }
+  for (const value of [NaN, -1, 0.1, 100_000_001]) {
+    assert.equal(quoteCart(1, value, 5000, 600).ok, false);
+    assert.equal(quoteCart(1, 0, value, 600).ok, false);
+    assert.equal(quoteCart(1, 0, 5000, value).ok, false);
+  }
 });

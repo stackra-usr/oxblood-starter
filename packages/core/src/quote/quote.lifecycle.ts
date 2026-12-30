@@ -1,10 +1,10 @@
-import { emit, guard, schedule, checkI32, i32 } from "../index.ts";
-import { QuoteQuery } from "./quote.query.ts";
+import { emit, guard, schedule, checkI32 } from "../index.ts";
+import { quantityLimit, quoteCart } from "./index.ts";
 
 /** Reject fractional quantities and keep the example's multiplication within i32. */
 export const Quantity = guard.check({
   accepts(value: number) {
-    return checkI32(value).ok && value >= 1 && value <= 10_000;
+    return checkI32(value).ok && value >= 1 && value <= quantityLimit;
   },
 });
 
@@ -19,7 +19,7 @@ export const Quoted = emit.event({
 export const RefreshQuote = schedule.job({
   run(quantity: number) {
     if (!Quantity.accepts(quantity)) return null;
-    const result = QuoteQuery.handle(i32(quantity), i32(100), i32(5000), i32(600));
+    const result = quoteCart(quantity, 100, 5000, 600);
     return result.ok ? Quoted.create(result.value) : null;
   },
 });

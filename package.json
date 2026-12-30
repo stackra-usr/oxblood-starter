@@ -4,17 +4,24 @@
   "description": "A TypeScript workspace for editing, running and testing Oxblood rules.",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "packageManager": "pnpm@10.34.10",
-  "workspaces": ["packages/*", "apps/*"],
+  "workspaces": [
+    "packages/*",
+    "app"
+  ],
   "scripts": {
-    "dev": "vite apps/playground",
-    "build": "vite build apps/playground",
-    "preview": "vite preview apps/playground",
-    "test": "node --test packages/core/tests/*.test.ts",
-    "test:e2e": "playwright test --config apps/playground/playwright.config.ts",
+    "start": "node app/start.ts",
+    "dev": "vite app",
+    "build": "tsc --noEmit && vite build app",
+    "preview": "vite preview app",
+    "test": "node --test \"packages/core/src/**/__tests__/*.test.ts\"",
+    "test:e2e": "playwright test --config app/playwright.config.ts",
     "typecheck": "tsc --noEmit",
-    "check": "tsc --noEmit && node --test packages/core/tests/*.test.ts && vite build apps/playground"
+    "check": "node --test \"packages/core/src/**/__tests__/*.test.ts\" && tsc --noEmit && vite build app",
+    "test:quote": "node --test packages/core/src/quote/__tests__/quote.test.ts"
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",

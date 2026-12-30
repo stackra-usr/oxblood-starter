@@ -22,28 +22,17 @@
 
 ## Quick start
 
-Use **Node.js 24 or newer** and either **pnpm 10.34.10** or **npm**. The playground loads `@oxblood/core` directly from this workspace. Development tools come from the public npm registry. You can start without registry credentials, a database, or a native compiler.
+Use **Node.js 24 or newer**. Node includes npm. No account, private registry, environment file or native compiler is needed.
 
 ```sh
 git clone https://github.com/stackra-usr/oxblood-starter.git
 cd oxblood-starter
-pnpm install --frozen-lockfile
-pnpm dev
+npm start
 ```
 
-<details>
-<summary>Use npm instead</summary>
+Already in the project? Run **`npm start`** or **`pnpm start`**. The first launch installs locked dependencies from public npm. Later launches reuse the installed tools. The workspace pins pnpm 10.34.10 for pnpm users.
 
-```sh
-git clone https://github.com/stackra-usr/oxblood-starter.git
-cd oxblood-starter
-npm ci
-npm run dev
-```
-
-</details>
-
-Open **[localhost on port 4174](http://127.0.0.1:4174)**. Change the quantity from **2** to **3**. The discounted subtotal rises above the free shipping threshold and the total becomes **$53.00**. Select **Reset** to restore the original cart.
+Open the URL printed by Vite, usually [http://127.0.0.1:4174](http://127.0.0.1:4174). Change the quantity from **2** to **3**. The discounted subtotal rises above the free shipping threshold and the total becomes **$53.00**. Select **Reset** to restore the original cart.
 
 ![Default cart. Two items cost $36.00. A $1.00 voucher and $6.00 shipping bring the total to $41.00.](.github/assets/flow.svg)
 
@@ -55,9 +44,11 @@ Run these from the workspace root. Stick to one package manager per checkout.
 
 | Task | pnpm | npm |
 | --- | --- | --- |
+| Install on first use and start | `pnpm start` | `npm start` |
 | Install locked tools | `pnpm install --frozen-lockfile` | `npm ci` |
 | Start the playground | `pnpm dev` | `npm run dev` |
 | Check types | `pnpm typecheck` | `npm run typecheck` |
+| Test pricing only | `pnpm test:quote` | `npm run test:quote` |
 | Run the Node test suite | `pnpm test` | `npm test` |
 | Generate a static site | `pnpm build` | `npm run build` |
 | Serve the last build | `pnpm preview` | `npm run preview` |
@@ -91,22 +82,41 @@ With npm, use `npx playwright install chromium --only-shell` and `npm run test:e
 | `emit.event` | [Quoted](packages/core/src/quote/quote.lifecycle.ts) | Construct a typed event value. |
 | `schedule.job` | [RefreshQuote](packages/core/src/quote/quote.lifecycle.ts) | Run the guarded query and return the event. |
 
-The [lifecycle tests](packages/core/tests/lifecycle.test.ts) invoke the job directly. Scheduling and event delivery belong to the host application. Use `checkI32` to validate untrusted numbers. The `i32` helper only brands a number that you have already checked.
+The [lifecycle tests](packages/core/src/quote/__tests__/lifecycle.test.ts) invoke the job directly. Scheduling and event delivery belong to the host application. Use `checkI32` to validate untrusted numbers. The `i32` helper only brands a number that you have already checked.
 
 ## Workspace
 
+This is **one app with shared business logic**. The browser calls [quoteCart](packages/core/src/quote/index.ts) in process. It validates inputs, calls the query and returns a typed result. No server runs the shipping rule.
+
+
 | Path | Responsibility |
 | --- | --- |
-| [apps/playground](apps/playground) | Browser UI, Vite configuration and Playwright tests |
+| [app](app) | Browser UI, Vite configuration and Playwright tests |
 | [packages/core](packages/core) | Authoring API, shipping rule, quote query and unit tests |
 
-Start with [the shipping rule](packages/core/src/quote/shipping.rule.ts). The playground imports the query through `@oxblood/core/quote`. To change the UI, edit [the form](apps/playground/index.html) or [its event handlers](apps/playground/src/main.ts).
+Start with [the shipping rule](packages/core/src/quote/shipping.rule.ts). The playground imports the query through `@oxblood/core/quote`. To change the UI, edit [the form](app/index.html) or [its event handlers](app/src/main.ts).
+
+### Where to make a change
+
+| Change | Edit | Verify |
+| --- | --- | --- |
+| Pricing | [Rule](packages/core/src/quote/shipping.rule.ts) and [cases](packages/core/src/quote/__tests__/quote.test.ts) | `npm run test:quote` |
+| Validation | [Core input checks](packages/core/src/quote/index.ts) | `npm test` |
+| UI | [Form](app/index.html) and [styles](app/src/style.css) | `npm run test:e2e` |
+
+Keep generated declarations in `packages/core/src/generated/` untouched. Import public package exports. Explain units, invariants and side effects in JSDoc. Keep JSON manifests valid and document commands here.
+
+### What ships
+
+This starter builds **web**. A mobile or desktop release still needs a native host, platform tooling and signing. Add a backend when the app requires trusted operations such as confirming prices or storing orders. Keep related operations together until ownership, security, scaling or availability requirements justify splitting them.
 
 A single [TypeScript configuration](tsconfig.json) checks both workspaces. The [CI workflow](.github/workflows/test.yml) runs unit tests, checks types and exercises the production build in Chromium.
 
 ## Static build
 
-Run `pnpm build`, stop the development server with **Ctrl+C**, then run `pnpm preview`. For static hosting, publish the contents of `apps/playground/dist/`. Git ignores this directory. Vite regenerates it from the source on each build.
+Run `pnpm build`, stop the development server with **Ctrl+C**, then run `pnpm preview`. For static hosting, publish the contents of `app/dist/`. Git ignores this directory. Vite regenerates it from the source on each build.
+
+Serve over HTTPS. Revalidate `index.html` on each visit and cache fingerprinted files in `assets/` as immutable. The build uses relative paths for subdirectory hosting and omits public source maps. Keep secrets on a trusted server. Vite preview is for local verification.
 
 ## Troubleshooting
 

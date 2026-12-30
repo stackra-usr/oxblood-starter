@@ -5,6 +5,8 @@
   "version": "0.0.1",
   "exports": {
     ".": "./src/index.ts",
-    "./quote": "./src/quote/quote.query.ts"
-  }
+    "./quote": "./src/quote/index.ts"
+  },
+  "description": "Shared rules, typed results and the quote query.",
+  "sideEffects": false
 }

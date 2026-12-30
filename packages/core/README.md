@@ -1,9 +1,11 @@
-# Oxblood core
+# Shared core
 
-The playground imports [authoring verbs and numeric helpers](src/index.ts) through `@oxblood/core` and the [cart query](src/quote/quote.query.ts) through `@oxblood/core/quote`.
+The app calls [quoteCart](src/quote/index.ts) through `@oxblood/core/quote`. Validate inputs here so every host gets the same errors. Keep browser APIs, networking and formatting out of this package.
 
-The query subtracts the voucher before it calls [the shipping rule](src/quote/shipping.rule.ts). All prices use integer cents. [The lifecycle module](src/quote/quote.lifecycle.ts) shows how to guard a quantity and return a typed event from a job.
+[The query](src/quote/quote.query.ts) subtracts the voucher before it calls [the shipping rule](src/quote/shipping.rule.ts). All prices use integer cents. [The lifecycle module](src/quote/quote.lifecycle.ts) shows a local job that returns a typed event.
 
-Use `checkI32` for external integers. Branch on `result.ok` before reading `value` or `error`.
+- Change pricing and run `npm run test:quote` against [the pricing tests](src/quote/__tests__/quote.test.ts).
+- Change job behavior and run `npm test` to include [the job tests](src/quote/__tests__/lifecycle.test.ts).
+- Import the five verbs, branded values and results from [the public entry](src/index.ts). Treat `src/generated/` as read-only.
 
-Run `pnpm test` from the workspace root. Add cases to [the pricing tests](tests/quote.test.ts) or [the job tests](tests/lifecycle.test.ts).
+A successful result carries `value`. A failure carries `error.kind` and `error.message`. Branch on `ok` before reading either.

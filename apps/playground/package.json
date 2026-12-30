@@ -1,9 +1,0 @@
-{
-  "name": "@oxblood/playground",
-  "private": true,
-  "type": "module",
-  "version": "0.0.1",
-  "dependencies": {
-    "@oxblood/core": "file:../../packages/core"
-  }
-}

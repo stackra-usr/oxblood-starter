@@ -3,7 +3,7 @@
  * @owner framework
  * @status stable
  *
- * Local authoring surface for the five Oxblood verbs.
+ * Generated Oxblood verb declarations. Add application behavior in the domain modules.
  */
 
 /** define verb. */
