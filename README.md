@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/stackra-usr/oxblood-starter/actions/workflows/test.yml"><img alt="Checks" src="https://github.com/stackra-usr/oxblood-starter/actions/workflows/test.yml/badge.svg?branch=architecture%2Fstarter"></a>
+  <a href="https://github.com/stackra-usr/oxblood-starter/actions/workflows/test.yml"><img alt="Checks" src="https://github.com/stackra-usr/oxblood-starter/actions/workflows/test.yml/badge.svg?branch=main"></a>
   <a href="https://nodejs.org/"><img alt="Node 24 or newer" src="https://img.shields.io/badge/Node.js-24%2B-417E38?logo=nodedotjs&amp;logoColor=white"></a>
   <a href="tsconfig.json"><img alt="TypeScript strict" src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&amp;logoColor=white"></a>
   <a href="package.json"><img alt="React and HeroUI" src="https://img.shields.io/badge/React_19-HeroUI_3-8B1E3F"></a>
@@ -25,7 +25,7 @@
 Use **Node.js 24 or newer**. Install [pnpm 10.34.10](https://pnpm.io/installation) as pinned in package.json. No account, private registry, environment file or native compiler is needed.
 
 ```sh
-git clone --branch architecture/starter https://github.com/stackra-usr/oxblood-starter.git
+git clone https://github.com/stackra-usr/oxblood-starter.git
 cd oxblood-starter
 pnpm start
 ```
