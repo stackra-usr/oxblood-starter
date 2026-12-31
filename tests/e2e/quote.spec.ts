@@ -65,3 +65,44 @@ test("the production shell loads its brand and public files", async ({
   const robots = await page.request.get("/robots.txt");
   expect(await robots.text()).toContain("User-agent:");
 });
+
+test("the initial HTML includes metadata and the preview enforces the release policy", async ({ page }) => {
+  const violations: string[] = [];
+  page.on("console", msg => {
+    if (/content security policy/i.test(msg.text())) violations.push(msg.text());
+  });
+  const response = await page.goto("/");
+  const headers = response!.headers();
+  expect(headers["content-security-policy"]).toContain("frame-ancestors 'none'");
+  expect(headers["x-content-type-options"]).toBe("nosniff");
+  expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+  await expect(page.locator("html")).toHaveAttribute("lang", /.+/);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /.+/);
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", await page.title());
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /^(noindex,nofollow|index,follow)$/);
+  await expect(page.getByLabel("Total in dollars")).toHaveText("41.00");
+  await page.getByRole("button", { name: "Reset" }).click();
+  expect(violations).toEqual([]);
+});
+
+test("scenarios, receipt details and guide work without navigation", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const ring = page.locator(".ribbon ellipse").first();
+  const initial = await ring.getAttribute("transform");
+  await page.getByRole("button", { name: "Remix the ribbon" }).click();
+  await expect(ring).not.toHaveAttribute("transform", initial!);
+  await page.getByRole("button", { name: "Free shipping" }).click();
+  await expect(page.getByLabel("Total in dollars")).toHaveText("53.00");
+  await page.getByRole("button", { name: "At threshold" }).click();
+  await expect(page.getByLabel("Total in dollars")).toHaveText("50.00");
+  await page.getByText("View JSON").click();
+  await expect(page.locator("pre")).toContainText('"shipping": 0');
+  const guide = page.getByRole("button", { name: "Quick start" });
+  await guide.click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(guide).toBeFocused();
+  await page.getByLabel("Quantity").fill("0");
+  await expect(page.getByLabel("Quantity")).toHaveAccessibleDescription(/whole quantity/);
+});

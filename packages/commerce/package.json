@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "version": "0.0.1",
-  "exports": { "./quote": "./src/quote/index.ts" },
-  "dependencies": { "@oxblood/core": "workspace:*" },
+  "exports": { "./quote": "./src/quote/index.ts", "./policy": "./src/quote/policy.ts" },
+  "dependencies": { "@oxblood/core": "file:../../vendor/oxblood-core-0.1.0.tgz" },
   "sideEffects": false
 }

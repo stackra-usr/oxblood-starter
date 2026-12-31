@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { checkI32, i32, ok } from "@oxblood/core";
-import { QuoteQuery, quoteCart } from "../index.ts";
+import { QuoteQuery, quoteCart, quoteReceipt } from "../index.ts";
 
 const cases = [
   ["default cart", 2, 100, 5000, 600, 4100],
@@ -37,4 +37,15 @@ test("host inputs are checked before the shared calculation", () => {
     assert.equal(quoteCart(1, 0, value, 600).ok, false);
     assert.equal(quoteCart(1, 0, 5000, value).ok, false);
   }
+});
+
+test("the receipt caps vouchers and uses the same totals as the public query", () => {
+  for (const [, quantity, voucher, threshold, fee, total] of cases) {
+    const receipt = quoteReceipt(quantity, voucher, threshold, fee);
+    assert.ok(receipt.ok);
+    assert.equal(receipt.value, total);
+    assert.ok(receipt.discount <= receipt.subtotal);
+    assert.equal(receipt.subtotal - receipt.discount + receipt.shipping, total);
+  }
+  assert.deepEqual(quoteReceipt(0, 0, 5000, 600), quoteCart(0, 0, 5000, 600));
 });

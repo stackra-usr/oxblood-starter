@@ -1,0 +1,38 @@
+[data-quote] {display:grid;grid-template-columns:1.38fr 1fr;background:#fffefa;border:1px solid #e4ded8;border-radius:26px;overflow:hidden;box-shadow:0 12px 35px #42252a08}
+[data-quote] form,[data-quote] aside {padding:clamp(24px,3.1vw,42px)}
+.card-heading,.receipt-head,[data-quote] dl div,.scenarios,.status {display:flex;align-items:center}
+.card-heading,.receipt-head,[data-quote] dl div {justify-content:space-between}
+.card-heading h2 {font-size:30px;font-weight:750;letter-spacing:-.055em}
+[data-quote] form p {font-size:14px;color:var(--quiet);margin:4px 0 24px}
+[data-quote] button {font-weight:650;font-size:13px;color:var(--wine)}
+[data-quote] button:hover {background:#faeced}
+.card-heading button span {font-size:20px}
+.fields {display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ui-field {min-width:0}
+.ui-field label {display:block;font-size:13px;font-weight:700;margin-bottom:8px;color:#47373d}
+.ui-field input {width:100%;font:650 17px "Manrope Variable",sans-serif;font-variant-numeric:tabular-nums;background:#faf8f5;color:#291e23;border:1px solid #ded8d3;box-shadow:none;padding:0 14px;height:48px;border-radius:11px}
+.ui-field input:focus {outline:2px solid var(--wine);outline-offset:1px}
+.scenarios {margin-top:27px;gap:9px;flex-wrap:wrap;color:var(--quiet);font-size:13px}
+.scenarios button {padding:7px 12px;border:1px solid #e4ced5;border-radius:30px}
+[data-quote] aside {background:radial-gradient(ellipse at top right,#aa2845,transparent 72%),linear-gradient(125deg,#70102b,#41051c);color:#fffbef}
+.receipt-head {text-transform:uppercase;letter-spacing:.1em}
+.status {font-size:11px;gap:7px;background:#ffffff14;border:1px solid #ffffff32;border-radius:24px;padding:5px 10px}
+.status i {color:#a5f2bd}
+.amount {font-size:clamp(40px,6vw,84px);line-height:1.25;letter-spacing:-.065em;font-weight:550;margin:12px 0 24px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.amount span {font-size:.58em;vertical-align:top;display:inline-block;margin: .18em .14em 0 0;color:#ffbdc1}
+.amount output {display:inline}
+[data-quote] dl {padding:15px 0;border-block:1px dashed #ffffff55}
+[data-quote] dl div {padding:5px 0;gap:8px;font-size:15px}
+[data-quote] dt {color:#ffdae0}
+[data-quote] dd {font-weight:650;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+[data-quote] details {margin-top:19px;font:13px/1.5 ui-monospace,monospace}
+[data-quote] aside :focus-visible {outline-color:white}
+[data-quote] pre {white-space:pre-wrap;overflow-wrap:anywhere;margin-top:12px}
+@media(max-width:820px){[data-quote]{grid-template-columns:1fr 1fr}.fields{gap:12px}.ui-field label{min-height:40px}}
+@media(max-width:700px){[data-quote]{grid-template-columns:minmax(0,1fr)}.amount{font-size:58px}.scenarios button{padding:8px;font-size:12px}}
+@media(max-width:700px){
+  .ui-field label { min-height:0; }
+  .fields {align-items:end}
+  [data-quote] form p {margin-bottom:16px}
+  .scenarios {margin-top:18px}
+}

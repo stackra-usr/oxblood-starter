@@ -1,0 +1,7 @@
+{
+  "name": "@example/quote-service",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/handler.ts" },
+  "dependencies": { "@oxblood/commerce": "workspace:*" }
+}

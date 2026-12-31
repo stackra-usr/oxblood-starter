@@ -1,0 +1,68 @@
+@import "tailwindcss" source("../");
+@import "@fontsource-variable/manrope";
+@import "@fontsource/instrument-serif/latin-400-italic.css";
+@import "@oxblood/ui/theme.css";
+@import "../features/quote/quote.css";
+@source "../../../index.html";
+
+:root { --wine: #921437; --line:#dedad3; --quiet:#655e5c; }
+body { margin:0; font: 500 16px/1.5 "Manrope Variable",sans-serif; }
+button,summary {cursor:pointer}
+:focus-visible {outline:3px solid #b72d52;outline-offset:4px}
+.shell {width:min(1120px,90%);margin:auto}
+header,nav,header strong,.hero,footer,.remix,.eyebrow {display:flex;align-items:center}
+header,.hero,footer {justify-content:space-between}
+header {height:88px;border-bottom:1px solid var(--line)}
+header strong {font-size:25px;letter-spacing:-.055em;font-weight:800;gap:5px}
+header img {margin-left:-5px;width:36px;height:36px}
+nav {gap:28px;font-size:14px;font-weight:700}
+nav a:hover {color:var(--wine)}
+.guide {padding:11px 19px;background:#281d21;color:white;border-radius:30px}
+.guide:hover {background:var(--wine)}
+nav a,nav button {display:inline-flex;align-items:center;gap:6px}
+.hero {min-height:318px;position:relative}
+.hero>div:first-child {width:55%;z-index:1}
+.eyebrow,.receipt-head,footer,.remix {font:500 12px/1.5 ui-monospace,monospace}
+.eyebrow {letter-spacing:.12em;color:var(--wine);text-transform:uppercase;gap:10px}
+.eyebrow i,.status i {display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor}
+.eyebrow i {box-shadow:0 0 0 4px #8b1e3f14}
+h1 {font-size:clamp(52px,7.3vw,96px);letter-spacing:-.08em;line-height:1.13;margin:14px 0;font-weight:600}
+h1 em {font-family:"Instrument Serif",serif;letter-spacing:-.045em;font-weight:400;color:var(--wine);font-size:1.09em}
+.hero p {max-width:470px;color:var(--quiet);font-size:17px;line-height:1.65}
+.art {position:relative;width:46%;background:radial-gradient(#ded5d2 .8px, transparent .95px) center/15px 15px;isolation:isolate}
+.art:before {content:"";position:absolute;inset:0;background:radial-gradient(ellipse,transparent 44%,var(--color-canvas) 73%);z-index:-1}
+.art>svg {width:100%;overflow:visible}
+.remix {position:absolute;right:0;bottom:5%;gap:7px;color:var(--quiet);padding:8px 12px;border:1px solid var(--line);border-radius:40px;background:var(--color-canvas)}
+.remix:hover {color:var(--wine);border-color:currentColor}
+footer {padding:28px 0 36px;color:var(--quiet)}
+dialog {margin:auto;background:var(--color-canvas);color:var(--color-ink);padding:32px;border-radius:22px;width:min(520px,92vw)}
+dialog::backdrop {background:#28071888;backdrop-filter:blur(6px)}
+dialog h2 {font-size:32px;font-weight:700;letter-spacing:-.05em}
+dialog form {float:right;font-size:28px}
+dialog form button {width:44px}
+dialog p {margin:20px 0 6px}
+dialog code {display:block;font-size:14px;overflow-wrap:anywhere;color:var(--wine)}
+@media(prefers-reduced-motion:no-preference) {
+  .ribbon {animation:unfurl .85s cubic-bezier(.22,.8,.22,1);transform-origin:center}
+  @keyframes unfurl {from {opacity:0;transform:scale(.85) rotate(-14deg)}}
+}
+@media(max-width:860px) {
+  .hero {min-height:265px}
+  .hero p {font-size:15px}
+  .art {width:42%}
+  .remix {bottom:-20px}
+}
+@media(max-width:700px) {
+  header {height:72px}
+  header strong {font-size:21px}
+  header img {width:29px}
+  nav {gap:12px;font-size:12px}
+  .guide {padding:10px 12px}
+  .hero {display:block;padding:36px 0 16px}
+  .hero>div:first-child {width:100%}
+  h1 {font-size:clamp(41px,13vw,76px);margin:10px 0}
+  .art {width:100%;max-width:350px;margin:auto}
+  .remix {bottom:0}
+  footer {flex-wrap:wrap;gap:8px}
+}
+@media (max-width:380px) {nav a svg {display:none} nav {gap:9px} .guide {padding:10px}}

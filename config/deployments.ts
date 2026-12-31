@@ -1,4 +1,4 @@
-import type { Deployments } from "../packages/cli/src/schema.ts";
+import type { Deployments } from "@oxblood/cli/config";
 
 /**
  * Deployment destinations

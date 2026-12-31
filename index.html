@@ -3,19 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta
-      name="description"
-      content="Try the Oxblood cart quote and see how vouchers and shipping thresholds affect a total."
-    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#62152e" />
-    <title>Cart quote · <!--app-name--></title>
-    <link rel="icon" href="/app/assets/icons/mark.svg" />
-    <link rel="stylesheet" href="/app/styles/globals.css" />
+    <!--oxblood:metadata-->
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/app/src/assets/icons/mark.svg" />
+    <link rel="stylesheet" href="/app/src/styles/globals.css" />
   </head>
   <body class="bg-canvas text-ink">
-    <noscript>Enable JavaScript to calculate a quote.</noscript>
+    <noscript><p>Enable JavaScript to calculate a quote.</p></noscript>
     <!-- React owns this single mount point. Configuration stays in Node. -->
     <div id="app"></div>
-    <script type="module" src="/app/main.tsx"></script>
+    <script type="module" src="/app/src/main.ts"></script>
   </body>
 </html>

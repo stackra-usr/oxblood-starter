@@ -3,9 +3,9 @@
  * result. Keep device APIs, network requests and formatting in the host.
  */
 import { checkI32, fail, type CoreError, type I32, type Result } from "@oxblood/core";
-import { QuoteQuery } from "./quote.query.ts";
+import { QuoteQuery, unitPriceCents } from "./quote.query.ts";
 
-export { QuoteQuery };
+export { QuoteQuery, unitPriceCents };
 
 /** Limit the cart size so all intermediate arithmetic fits a signed 32-bit integer. */
 export const quantityLimit = 10_000;
@@ -26,4 +26,13 @@ export function quoteCart(quantity: number, voucher: number, threshold: number, 
     return fail("InvalidMoney", `Enter whole cents from 0 to ${moneyLimit}.`);
   }
   return QuoteQuery.handle(count.value, discount.value, minimum.value, shipping.value);
+}
+
+/** Return the receipt for a validated cart. Reuse the query so shipping is evaluated once. */
+export function quoteReceipt(quantity: number, voucher: number, threshold: number, fee: number) {
+  const total = quoteCart(quantity, voucher, threshold, fee);
+  if (!total.ok) return total;
+  const subtotal = quantity * unitPriceCents;
+  const discount = Math.min(subtotal, voucher);
+  return { ok: true, value: total.value, subtotal, discount, shipping: total.value - (subtotal - discount) } as const;
 }

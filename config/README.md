@@ -6,6 +6,8 @@
 | Module | Controls | Default |
 | --- | --- | --- |
 | [app.ts](app.ts) | Browser title and HTML language | Oxblood playground, en |
+| [site.ts](site.ts) | Metadata and indexing | Preview, no indexing |
+| [web.ts](web.ts) | Vite adapter and local API | Shared development origin |
 | [targets.ts](targets.ts) | Local HTTP server | Loopback port 4174 |
 | [testing.ts](testing.ts) | Isolated production preview and timeout | 4194 and 120 seconds |
 | [deployments.ts](deployments.ts) | Public names for preview and production | Empty, no release destination |

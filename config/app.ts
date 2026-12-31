@@ -1,4 +1,4 @@
-import { env } from "../packages/cli/src/environment.ts";
+import { env } from "@oxblood/cli/environment";
 
 /**
  * Application identity
